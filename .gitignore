@@ -1,0 +1,17 @@
+# Salidas de Vivado/Vitis (todo se regenera con los scripts)
+build/
+*.jou
+*.log
+*.str
+.Xil/
+xsim.dir/
+*.wdb
+*.pb
+# IP empaquetados: se regeneran con hw/scripts/package_ips.tcl
+hw/ip/*/component.xml
+hw/ip/*/xgui/
+# Host build
+sw/host/out/
+sw/host/robovolt_host
+__pycache__/
+hw/ip/*/hdl/rv_axil_slave.vhd

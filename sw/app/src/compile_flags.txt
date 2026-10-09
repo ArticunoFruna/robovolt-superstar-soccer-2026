@@ -1,0 +1,4 @@
+-I.
+-std=gnu11
+-Wall
+-DHOST_BUILD

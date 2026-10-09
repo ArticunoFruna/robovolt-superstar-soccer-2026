@@ -1,0 +1,7 @@
+RoboVolt Penales 2026 - contenido de la tarjeta SD
+==================================================
+BOOT.BIN     arranque de la Zybo (FSBL + bitstream + juego). Poner el jumper JP5 en "SD".
+MUSIC/       canciones .MID (formato 0 o 1). Agrega las tuyas: aparecen en el menú MÚSICA.
+RV_CFG.TXT   configuración (la crea el juego)
+RV_RANK.CSV  ranking top 10 (lo crea el juego)
+El himno RoboVolt y el tema ISSD vienen dentro del juego, por eso no están en MUSIC/.

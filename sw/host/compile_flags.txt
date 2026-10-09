@@ -1,0 +1,4 @@
+-I../app/src
+-I.
+-std=gnu11
+-DHOST_BUILD

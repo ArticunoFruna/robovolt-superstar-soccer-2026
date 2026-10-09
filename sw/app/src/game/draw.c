@@ -276,14 +276,16 @@ static void draw_title(Game *g)
     int t = (int)g->t;
     /* el escudo cae y rebota */
     float k = t < 40 ? t / 40.0f : 1.0f;
-    int ly = (int)(-80 + 84 * (1 - (1 - k) * (1 - k)));
+    int ly = (int)(-80 + 86 * (1 - (1 - k) * (1 - k)));
     if (t >= 40 && t < 52)
         ly += (int)(3 * sinf((t - 40) * 0.5f));
-    gfx_sprite(&spr_logo_big, 64 - spr_logo_big.w / 2, ly, 0);
-    gfx_text(64, 84, "ROBOVOLT", C_RED, 2, TXT_CENTER | TXT_OUTLINE | TXT_BOLD);
-    gfx_text(64, 101, "PENALES 2026", C_YELLOW, 1, TXT_CENTER | TXT_OUTLINE);
-    if ((g->frame / 30) & 1)
-        gfx_text(64, 114, "PRESIONA S1", C_WHITE, 1, TXT_CENTER | TXT_SHADOW);
+    gfx_sprite(&spr_title, 64 - spr_title.w / 2, ly, 0);
+    if (t > 40) {
+        gfx_sprite(&spr_logo_small, 64 - spr_logo_small.w / 2, 80, 0);
+        if ((g->frame / 30) & 1)
+            gfx_text(64, 106, "PRESIONA S1", C_WHITE, 1, TXT_CENTER | TXT_OUTLINE);
+        gfx_text(64, 119, "ROBOVOLT UNITED", C_GREY, 1, TXT_CENTER | TXT_SHADOW);
+    }
 }
 
 static void draw_menu(Game *g)

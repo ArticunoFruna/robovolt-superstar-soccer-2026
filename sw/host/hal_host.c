@@ -68,6 +68,8 @@ void host_snapshot(const char *name)
 }
 
 void hal_lcd_set_speed(int sck_half) { host.lcd_speed = sck_half; }
+void hal_lcd_set_bgr(int bgr)         { (void)bgr; }
+void hal_lcd_set_offset(int x, int y) { (void)x; (void)y; }
 int  hal_lcd_get_speed(void)         { return host.lcd_speed; }
 
 /* ------------------------------------------------------------------ entradas */

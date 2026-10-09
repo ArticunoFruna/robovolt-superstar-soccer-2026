@@ -70,9 +70,10 @@ int RvLcd_Init(RvLcd *dev, UINTPTR base, const RvLcdConfig *cfg)
     CMD(0xF0, 0x01);
     CMD(0xF6, 0x00);
     CMD(0x3A, 0x05);                                         /* RGB565 */
-    RvLcd_Command(dev, 0x36, &cfg->madctl, 1);               /* orientación */
+    RvLcd_Command(dev, 0x36, &cfg->madctl, 1);               /* orientación + orden BGR */
     RvLcd_Command(dev, 0x11, NULL, 0);                       /* salir de sleep */
     usleep(120000);
+    RvLcd_ClearGram(dev);                                    /* sin basura fuera de los 128x128 */
     RvLcd_Command(dev, 0x29, NULL, 0);                       /* encender */
     return XST_SUCCESS;
 }
@@ -83,6 +84,25 @@ void RvLcd_SetSpeed(RvLcd *dev, int sck_half)
         sck_half = 1;
     dev->ctrl = (dev->ctrl & ~0xFF00u) | ((uint32_t)sck_half << 8);
     Xil_Out32(dev->base + RV_LCD_CTRL, dev->ctrl);
+}
+
+void RvLcd_SetOffset(RvLcd *dev, int x, int y)
+{
+    Xil_Out32(dev->base + RV_LCD_OFFSET, ((uint32_t)(y & 0xFF) << 8) | (uint32_t)(x & 0xFF));
+}
+
+/* La GRAM de la ST7735S es de 132x162: lo que queda fuera de la ventana de
+ * 128x128 que escribe el IP mostraría ruido en los bordes. Se pinta de negro
+ * una vez al arrancar, byte a byte por el registro CMD (~50 ms). */
+void RvLcd_ClearGram(RvLcd *dev)
+{
+    static const uint8_t col[] = { 0, 0, 0, 131 }, row[] = { 0, 0, 0, 161 };
+    RvLcd_Command(dev, 0x2A, col, 4);
+    RvLcd_Command(dev, 0x2B, row, 4);
+    lcd_byte(dev, LCD_DC_CMD, 0x2C);
+    for (int i = 0; i < 132 * 162 * 2; i++)
+        lcd_byte(dev, LCD_DC_DATA, 0x00);
+    lcd_wait(dev);
 }
 
 int RvLcd_IsPending(const RvLcd *dev)

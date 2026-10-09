@@ -22,6 +22,8 @@ uint32_t hal_micros(void);              /* µs (para medir rendimiento) */
 uint32_t hal_present(const uint16_t *fb);
 void     hal_lcd_set_speed(int sck_half);   /* SCK = 50 MHz / sck_half */
 int      hal_lcd_get_speed(void);
+void     hal_lcd_set_bgr(int bgr);          /* orden de color del panel (MADCTL bit 3) */
+void     hal_lcd_set_offset(int x, int y);  /* desfase del panel dentro de la GRAM */
 
 /* ---------------------------------------------------------------- entradas */
 #define BTN_A   0x01    /* botón S1 de la booster */

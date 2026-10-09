@@ -86,8 +86,9 @@ void input_update(Input *in, InputState *st, const RawInput *raw)
     in->mic = st->mic_smooth;
     in->mic_raw = raw->mic_p2p;
 
-    in->pot1 = raw->adc[6] / 1023.0f;
-    in->pot2 = raw->adc[7] / 1023.0f;
+    /* en la tarjeta adaptadora los potenciómetros crecen de derecha a izquierda */
+    in->pot1 = 1.0f - raw->adc[6] / 1023.0f;
+    in->pot2 = 1.0f - raw->adc[7] / 1023.0f;
 
     /* botones: el muestreo cada 16 ms ya filtra el rebote; se detectan flancos */
     in->held = raw->buttons;

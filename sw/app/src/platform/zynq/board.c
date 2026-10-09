@@ -114,7 +114,7 @@ static int setup_timer(XTmrCtr *t, u16 dev_id, u32 irq, XTmrCtr_Handler h, uint3
 int board_init(void)
 {
     int st;
-    xil_printf("\r\n=== RoboVolt Penales 2026 ===\r\n");
+    xil_printf("\r\n=== Robovolt Superstar Soccer Penalty Challenge Deluxe 2026 ===\r\n");
 
     /* controlador de interrupciones */
     XScuGic_Config *gc = XScuGic_LookupConfig(XPAR_SCUGIC_SINGLE_DEVICE_ID);
@@ -123,7 +123,7 @@ int board_init(void)
     Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT, (Xil_ExceptionHandler)XScuGic_InterruptHandler, &gic);
 
     /* IP propios: cada Init recibe un puntero a su instancia y a su configuración */
-    RvLcdConfig lcfg = { .sck_half = 2, .x_off = 2, .y_off = 1, .madctl = 0xC0 };
+    RvLcdConfig lcfg = { .sck_half = 2, .x_off = 2, .y_off = 1, .madctl = 0xC8 };   /* 0x08 = BGR */
     st = RvLcd_Init(&lcd, RV_LCD_BASE, &lcfg);
     xil_printf("rv_lcd   %s\r\n", st == XST_SUCCESS ? "OK (SPI 25 MHz)" : "NO ENCONTRADO");
     RvAdcConfig acfg = { .sclk_half = 16, .cs_gap = 32 };
@@ -224,6 +224,19 @@ void hal_lcd_set_speed(int sck_half)
 {
     lcd_speed = sck_half;
     RvLcd_SetSpeed(&lcd, sck_half);
+}
+
+void hal_lcd_set_bgr(int bgr)
+{
+    uint8_t madctl = bgr ? 0xC8 : 0xC0;
+    while (RvLcd_IsPending(&lcd))
+        ;
+    RvLcd_Command(&lcd, 0x36, &madctl, 1);
+}
+
+void hal_lcd_set_offset(int x, int y)
+{
+    RvLcd_SetOffset(&lcd, x, y);
 }
 
 int hal_lcd_get_speed(void)

@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(__file__))
 import font5x7  # noqa: E402
+import title_logo  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 RAW = os.path.join(ROOT, 'assets', 'raw')
@@ -337,6 +338,8 @@ def main():
     small = logo(22)
     cw.sprite('spr_logo_big', big)
     cw.sprite('spr_logo_small', small)
+    title = title_logo.build()
+    cw.sprite('spr_title', title)
     cw.font()
     cw.write()
 

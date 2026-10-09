@@ -9,6 +9,8 @@
  *   tempo N             velocidad de la música (50..150 %)
  *   audio mezcla|directo  modo del IP rv_audio
  *   lcd N               velocidad del SPI de la pantalla: SCK = 50/N MHz
+ *   bgr 0|1             orden de color del panel (registro MADCTL)
+ *   offset X Y          desfase de la imagen dentro de la GRAM del panel
  *   fps                 muestra/oculta los FPS en pantalla
  *   sensores            valores de joystick, acelerómetro, micrófono, luz, temp.
  *   luz BAJO ALTO       umbrales del OPT3001 en lux (registros 0x02 y 0x03)
@@ -29,7 +31,7 @@ static int  len;
 
 static void cmd_help(void)
 {
-    hal_log("Comandos: ayuda | musica [N] | vol N|pot | tempo N | audio mezcla|directo | lcd N | fps |\r\n"
+    hal_log("Comandos: ayuda | musica [N] | vol N|pot | tempo N | audio mezcla|directo | lcd N | bgr 0|1 | offset X Y | fps |\r\n"
             "          sensores | luz BAJO ALTO | dificultad N | ranking | estado\r\n");
 }
 
@@ -99,6 +101,14 @@ static void execute(Game *g, const RawInput *raw, char *cmd)
             settings_save(&g->cfg);
         }
         hal_log("Tempo de la música: %d%%\r\n", g->cfg.tempo);
+    } else if (!strcmp(cmd, "bgr")) {
+        hal_lcd_set_bgr(atoi(arg));
+        hal_log("Orden de color: %s\r\n", atoi(arg) ? "BGR" : "RGB");
+    } else if (!strcmp(cmd, "offset")) {
+        int x = 2, y = 1;
+        sscanf(arg, "%d %d", &x, &y);
+        hal_lcd_set_offset(x, y);
+        hal_log("Desfase del panel: x=%d y=%d\r\n", x, y);
     } else if (!strcmp(cmd, "fps")) {
         g->cfg.show_fps = !g->cfg.show_fps;
     } else if (!strcmp(cmd, "sensores") || !strcmp(cmd, "s")) {

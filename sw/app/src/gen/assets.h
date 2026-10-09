@@ -31,6 +31,7 @@ extern const Sprite spr_ball6;   /* 6x6 */
 extern const Sprite spr_ball4;   /* 4x4 */
 extern const Sprite spr_logo_big;   /* 51x76 */
 extern const Sprite spr_logo_small;   /* 15x22 */
+extern const Sprite spr_title;   /* 119x70 */
 extern const uint8_t font5x7[131][7];   /* 0..127 ASCII, 128 ¡, 129 ¿, 130 ° */
 
 #endif

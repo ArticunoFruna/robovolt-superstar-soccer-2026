@@ -66,6 +66,8 @@ typedef struct {
 int  RvLcd_Init(RvLcd *dev, UINTPTR base, const RvLcdConfig *cfg);
 void RvLcd_SetSpeed(RvLcd *dev, int sck_half);
 void RvLcd_Command(RvLcd *dev, uint8_t cmd, const uint8_t *data, int n);
+void RvLcd_SetOffset(RvLcd *dev, int x, int y);
+void RvLcd_ClearGram(RvLcd *dev);
 int  RvLcd_IsPending(const RvLcd *dev);
 void RvLcd_WriteFrame(RvLcd *dev, const uint16_t *fb);
 void RvLcd_Present(RvLcd *dev);

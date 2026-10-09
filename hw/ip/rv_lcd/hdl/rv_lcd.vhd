@@ -40,17 +40,18 @@ entity rv_lcd is
         lcd_rst_n     : out std_logic
     );
 
+end entity;
+
+architecture rtl of rv_lcd is
     attribute X_INTERFACE_INFO : string;
     attribute X_INTERFACE_PARAMETER : string;
     attribute X_INTERFACE_INFO of s_axi_aclk : signal is "xilinx.com:signal:clock:1.0 s_axi_aclk CLK";
-    attribute X_INTERFACE_PARAMETER of s_axi_aclk : signal is "ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn";
+    attribute X_INTERFACE_PARAMETER of s_axi_aclk : signal is "ASSOCIATED_BUSIF s_axi, ASSOCIATED_RESET s_axi_aresetn";
     attribute X_INTERFACE_INFO of s_axi_aresetn : signal is "xilinx.com:signal:reset:1.0 s_axi_aresetn RST";
     attribute X_INTERFACE_PARAMETER of s_axi_aresetn : signal is "POLARITY ACTIVE_LOW";
     attribute X_INTERFACE_INFO of irq : signal is "xilinx.com:signal:interrupt:1.0 irq INTERRUPT";
     attribute X_INTERFACE_PARAMETER of irq : signal is "SENSITIVITY LEVEL_HIGH";
-end entity;
 
-architecture rtl of rv_lcd is
     signal wr_en, rd_en     : std_logic;
     signal wr_addr, rd_addr : unsigned(13 downto 0);
     signal wr_data, rd_data : std_logic_vector(31 downto 0);

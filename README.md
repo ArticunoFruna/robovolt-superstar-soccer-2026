@@ -196,8 +196,9 @@ docs/               documentación e imágenes
 
 - Proyecto original (2024): Pablo Uribe y Diego Villena, Grupo 11. Versión 2026: Pablo Uribe,
   ayudante del curso, con asistencia de Claude (Anthropic).
-- Sprites del **NES Asset Pack Soccer** (itch.io), comprado; su licencia **no permite
-  redistribuir el pack**, por eso este repositorio es privado.
+- Sprites basados en el **NES Asset Pack Soccer** de
+  [chasersgaming](https://chasersgaming.itch.io/asset-pack-football-soccer), en parte
+  modificados. Si quieres usarlos en tu proyecto, compra el pack.
 - Escudo de **RoboVolt United (ACR 2023)**.
 - Melodías de 2024 en el formato de [robsoncouto/arduino-songs](https://github.com/robsoncouto/arduino-songs)
   (partituras de MuseScore citadas en `assets/raw/legacy_2024/melody.c`).
